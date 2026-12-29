@@ -30,7 +30,7 @@ const updateUserProfile = async (req, res) => {
     }
 
     user.name = name;
-    user.profilePicture = profilePicture;
+    user.ProfilePicture = profilePicture;
 
     user.tagline = tagline;
     user.bio = bio;

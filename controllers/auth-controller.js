@@ -11,17 +11,16 @@ const registerUser=async(req,res)=>{
     try{
         const {email,name,password}=req.body;
 
-         const decision = await aj.protect(req, { email });
+         const decision = await aj.protect(req, { email , requested: 1 });
 
          console.log("Arcjet decision", decision.isDenied());
           if (decision.isDenied()) {
-                       return res.status(403).json({
-                                 message: "Invalid email address"
-                               });
+            return res.status(403).json({
+            message: "Invalid email address"
+      });
 }
   
-        const existingUser = await User.findOne({ email });
-        
+        const existingUser = await User.findOne({ email });  
         if (existingUser) {
           if (existingUser.isEmailVerified) {
         return res.status(400).json({
@@ -89,7 +88,7 @@ const registerUser=async(req,res)=>{
 
 
         res.status(201).json({
-            messaage:"Verification email sent to your email.Please check and verify your account"
+            message:"Verification email sent to your email.Please check and verify your account"
         })
 
     }catch(error){
